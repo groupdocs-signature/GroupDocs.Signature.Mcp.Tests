@@ -35,7 +35,9 @@ public class ToolDiscoveryTests : IClassFixture<McpServerFixture>
         foreach (var tool in catalog.All)
             _output.WriteLine($"tool: {tool.Name} — {tool.Description}");
 
-        Assert.Equal(8, catalog.All.Count);
+        // 8 product tools plus get_license_status, which GroupDocs.Mcp.Core
+        // registers on every server from 26.9.0.
+        Assert.Equal(9, catalog.All.Count);
         Assert.NotNull(catalog.Sign);
         Assert.NotNull(catalog.Verify);
         Assert.NotNull(catalog.SearchTextSignatures);

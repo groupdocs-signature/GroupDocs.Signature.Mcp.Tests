@@ -32,7 +32,10 @@ and user-facing how-to guides for every deployment channel.
 | Package installs and starts via `dnx` | [McpServerFixture](src/GroupDocs.Signature.Mcp.Tests/Fixtures/McpServerFixture.cs) |
 | MCP handshake, server info, 8-tool advertisement | [ToolDiscoveryTests](src/GroupDocs.Signature.Mcp.Tests/ToolDiscoveryTests.cs) |
 | `Sign` — text / qrcode / barcode + signed-output presence | [SignTests](src/GroupDocs.Signature.Mcp.Tests/SignTests.cs) |
-| `Verify` — JSON shape + per-type parameter | [VerifyTests](src/GroupDocs.Signature.Mcp.Tests/VerifyTests.cs) |
+| `Verify` — `found` / `isValid: null` / `signatures` / `certificateWarnings` + per-type parameter | [VerifyTests](src/GroupDocs.Signature.Mcp.Tests/VerifyTests.cs) |
+| Archives — sign lists each document, search and verify report per document | [ArchiveSigningTests](src/GroupDocs.Signature.Mcp.Tests/ArchiveSigningTests.cs) |
+| Digital reason / location / contact round trip, certificate validity, text required, CJK `font` hint, `includeDocumentContent` | [SignOptionsTests](src/GroupDocs.Signature.Mcp.Tests/SignOptionsTests.cs) |
+| Startup warning when the output folder is outside storage | [StartupWarningTests](src/GroupDocs.Signature.Mcp.Tests/StartupWarningTests.cs) |
 | `SearchTextSignatures` + filter | [SearchTextSignaturesTests](src/GroupDocs.Signature.Mcp.Tests/SearchTextSignaturesTests.cs) |
 | `SearchBarcodes` + filter | [SearchBarcodesTests](src/GroupDocs.Signature.Mcp.Tests/SearchBarcodesTests.cs) |
 | `SearchQrCodes` + filter | [SearchQrCodesTests](src/GroupDocs.Signature.Mcp.Tests/SearchQrCodesTests.cs) |

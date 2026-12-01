@@ -34,14 +34,18 @@ public class VerifyTests : IClassFixture<McpServerFixture>
         Assert.False(response.IsError ?? false,
             $"Verify reported an error: {body}");
 
-        // Tool returns a raw JSON object with isValid / succeeded / failed (Pitfall #16).
-        using var doc = JsonDocument.Parse(body);
-        Assert.True(doc.RootElement.TryGetProperty("isValid", out _),
-            "Verify response should include 'isValid' property.");
-        Assert.True(doc.RootElement.TryGetProperty("succeeded", out _),
-            "Verify response should include 'succeeded' property.");
-        Assert.True(doc.RootElement.TryGetProperty("failed", out _),
-            "Verify response should include 'failed' property.");
+        // Since 26.12.0 verify is built on Search: found / isValid / signatures[] / certificateWarnings[].
+        // succeeded and failed are gone. isValid is null, not false, when there is no digital
+        // signature - nothing was cryptographically checked (Pitfall #16: raw JSON after the
+        // evaluation notice, if any).
+        var root = ToolResponse.Json(response);
+        Assert.Equal(0, root.GetProperty("found").GetInt32());
+        Assert.Equal(JsonValueKind.Null, root.GetProperty("isValid").ValueKind);
+        Assert.Equal(JsonValueKind.Array, root.GetProperty("signatures").ValueKind);
+        Assert.Equal(0, root.GetProperty("signatures").GetArrayLength());
+        Assert.Equal(0, root.GetProperty("certificateWarnings").GetArrayLength());
+        Assert.False(root.TryGetProperty("succeeded", out _), "'succeeded' was removed in 26.12.0.");
+        Assert.False(root.TryGetProperty("failed", out _), "'failed' was removed in 26.12.0.");
     }
 
     [Theory]
@@ -68,9 +72,11 @@ public class VerifyTests : IClassFixture<McpServerFixture>
         Assert.False(response.IsError ?? false,
             $"Verify with type '{type}' reported an error: {body}");
 
-        using var doc = JsonDocument.Parse(body);
-        Assert.True(doc.RootElement.TryGetProperty("isValid", out _),
+        var root = ToolResponse.Json(response);
+        Assert.True(root.TryGetProperty("isValid", out _),
             $"Verify response for type '{type}' should include 'isValid' property.");
+        Assert.True(root.TryGetProperty("found", out _),
+            $"Verify response for type '{type}' should include 'found' property.");
     }
 
     [Fact]

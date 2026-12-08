@@ -7,9 +7,9 @@ The MCP server is published as a container image to two registries:
 
 Each release is tagged with its version (`:26.7.0`) and `:latest`.
 
-> **No native setup needed.** Unlike a native `dnx` / global-tool install — which
-> needs `libgdiplus` installed by hand on Linux/macOS — this Docker image already
-> bundles `libgdiplus` and the graphics native deps. Nothing to `apt-get` or
+> **No native setup needed.** A native `dnx` / global-tool install needs fonts
+> installed by hand on Linux; this Docker image already bundles `fontconfig`,
+> the Microsoft core fonts and `fonts-noto-cjk`. Nothing to `apt-get` or
 > `brew install`.
 
 ## Prerequisites

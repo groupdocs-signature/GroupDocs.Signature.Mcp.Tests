@@ -123,7 +123,7 @@ and compose its answer from the results.
 | Server greyed out / won't start on Windows | `dnx` SSL/timeout — use **Option B** (full `dotnet.exe` path + cached DLL). |
 | Server not listed | JSON typo — Cursor silently drops unparseable entries. Validate with `jq . mcp.json`. Confirm the key is `mcpServers`, not `servers`. |
 | Signed output has a watermark | Expected in evaluation mode. Add `GROUPDOCS_LICENSE_PATH` to sign without it. `verify` / `search_*` / `get_document_info` are unaffected. |
-| `DllNotFoundException: libgdiplus` (macOS/Linux) | Install native deps — `brew install mono-libgdiplus` (macOS) / `apt-get install libgdiplus libfontconfig1` (Linux), or use the Docker option. |
+| `Font ... was not found` (Linux) | Install fonts - `sudo apt-get install -y fontconfig ttf-mscorefonts-installer`, or use the Docker option. Versions before 26.12.1 report `DllNotFoundException: libgdiplus` instead. |
 
 ## Next steps
 

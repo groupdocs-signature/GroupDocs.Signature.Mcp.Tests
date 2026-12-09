@@ -33,7 +33,7 @@ copy-pasteable snippet generated from the package's embedded
 `.mcp/server.json`. The snippet should contain:
 
 - `command: "dnx"`
-- `args: ["GroupDocs.Signature.Mcp@26.7.0", "--yes"]`
+- `args: ["GroupDocs.Signature.Mcp@26.12.1", "--yes"]`
 - `env` block with `GROUPDOCS_MCP_STORAGE_PATH`, `GROUPDOCS_MCP_OUTPUT_PATH`,
   `GROUPDOCS_LICENSE_PATH`.
 
@@ -52,7 +52,7 @@ Expected top-level fields:
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "name": "io.github.groupdocs-signature/groupdocs-signature-mcp",
-  "version": "26.7.0",
+  "version": "26.12.1",
   "packages": [ { "registryType": "nuget", "identifier": "GroupDocs.Signature.Mcp", ... } ],
   "repository": { "url": "https://github.com/groupdocs-signature/GroupDocs.Signature.Mcp" }
 }
@@ -80,7 +80,7 @@ package with the `McpServer` type.
 Claude Desktop doesn't (yet) have built-in registry search, but you can confirm
 discoverability indirectly:
 
-- `dnx` successfully resolves `GroupDocs.Signature.Mcp@26.7.0` from nuget.org.
+- `dnx` successfully resolves `GroupDocs.Signature.Mcp@26.12.1` from nuget.org.
 - The snippet on the NuGet package page pastes directly into
   `claude_desktop_config.json` without edits (other than `storage_path`).
 

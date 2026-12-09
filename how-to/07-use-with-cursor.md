@@ -29,7 +29,7 @@ Create the file if it doesn't exist.
   "mcpServers": {
     "groupdocs-signature": {
       "command": "dnx",
-      "args": ["GroupDocs.Signature.Mcp@26.7.0", "--yes"],
+      "args": ["GroupDocs.Signature.Mcp@26.12.1", "--yes"],
       "env": {
         "GROUPDOCS_MCP_STORAGE_PATH": "/Users/you/Documents"
       }
@@ -41,7 +41,7 @@ Create the file if it doesn't exist.
 - Replace the storage path with an **absolute path** to the folder Cursor should
   operate on. On Windows use `"C:\\Users\\you\\Documents"` (double-escaped) or
   forward slashes.
-- Omit `@26.7.0` to always pull the latest stable.
+- Omit `@26.12.1` to always pull the latest stable.
 - Add `"GROUPDOCS_LICENSE_PATH": "…/GroupDocs.Total.lic"` to `env` to run
   `sign` without the evaluation watermark (signing calls `Save()`, so in
   evaluation mode the output may carry a watermark). The read-only tools
@@ -71,7 +71,7 @@ directly with `dotnet.exe`:
 }
 ```
 
-Populate the cache first by running `dnx GroupDocs.Signature.Mcp@26.7.0 --yes` once
+Populate the cache first by running `dnx GroupDocs.Signature.Mcp@26.12.1 --yes` once
 in a terminal, then point `args[0]` at the resulting
 `…\.nuget\packages\groupdocs.signature.mcp\<version>\tools\net10.0\any\GroupDocs.Signature.Mcp.dll`.
 
@@ -85,7 +85,7 @@ in a terminal, then point `args[0]` at the resulting
       "args": [
         "run", "--rm", "-i",
         "-v", "/Users/you/Documents:/data",
-        "ghcr.io/groupdocs-signature/signature-net-mcp:26.7.0"
+        "ghcr.io/groupdocs-signature/signature-net-mcp:26.12.1"
       ]
     }
   }

@@ -28,7 +28,7 @@ Windows and `~/.dotnet/dnx` on Linux/macOS.
 ## Option 1 — dnx (recommended)
 
 ```bash
-dnx GroupDocs.Signature.Mcp@26.7.0 --yes
+dnx GroupDocs.Signature.Mcp@26.12.1 --yes
 ```
 
 The first invocation downloads the package into the NuGet cache; subsequent
@@ -85,7 +85,7 @@ Pipe an `initialize` + `tools/list` sequence to see the advertised tools:
   echo '{"jsonrpc":"2.0","method":"notifications/initialized"}'
   echo '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
   sleep 2
-) | GROUPDOCS_MCP_STORAGE_PATH=./docs dnx GroupDocs.Signature.Mcp@26.7.0 --yes
+) | GROUPDOCS_MCP_STORAGE_PATH=./docs dnx GroupDocs.Signature.Mcp@26.12.1 --yes
 ```
 
 You should see two JSON-RPC responses containing `sign` and
@@ -128,7 +128,7 @@ Set via environment variables when launching:
 ```bash
 GROUPDOCS_MCP_STORAGE_PATH=/data/documents \
 GROUPDOCS_LICENSE_PATH=/secrets/GroupDocs.Total.lic \
-dnx GroupDocs.Signature.Mcp@26.7.0 --yes
+dnx GroupDocs.Signature.Mcp@26.12.1 --yes
 ```
 
 ## Native prerequisites
@@ -168,7 +168,7 @@ The server's `initialize` response includes `serverInfo.version`. With an MCP
 client:
 
 ```text
-initialize response → serverInfo: { name: "GroupDocs.Signature.Mcp", version: "26.7.0" }
+initialize response → serverInfo: { name: "GroupDocs.Signature.Mcp", version: "26.12.1" }
 ```
 
 This value comes from the published assembly's `AssemblyInformationalVersion`

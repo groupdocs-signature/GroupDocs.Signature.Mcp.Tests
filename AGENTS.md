@@ -54,7 +54,7 @@ global.json                        ← pinned to .NET 10.0.100
 dotnet restore
 dotnet build -c Release
 
-# Run all ~27 tests against the default package version (26.7.0)
+# Run all ~27 tests against the default package version (26.12.1)
 dotnet test -c Release
 
 # Run against a specific published version
